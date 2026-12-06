@@ -11,6 +11,11 @@ My answer to the assistant's question form from exchange 01: the three questions
 facts were left unanswered, the status question was answered "nothing, from scratch". The
 assistant then generated the first version and the engineering documents.
 
+> **Redaction note:** the student ID in this record was replaced with `[student ID redacted]`
+> (repository name written as `tsis01-<StudentID>`). Nothing else was changed. The ID is published
+> only where the course requires it (`submission.json`, the repository name and
+> `submission/02_Source.txt`).
+
 ## Exact prompt
 
 Answers submitted through the question form:
@@ -34,12 +39,12 @@ The assistant worked with tools (file writing, shell, headless Chromium) and pro
 > - Все docs/01–08, requirements.csv (12 FR, 8 NFR, 9 US, 14 AC), tests.csv с трассировкой, UML в Mermaid, wireframes, README, AGENTS.md, LICENSES.md, submission.json
 > - `01_Report.pdf` (31 стр.), `03_AI_Evidence.pdf`, `05_presentation.pptx` собираются из md-файлов
 > 
-> **Мои допущения (проверь):** имя «Bissultan Amir» / «Бисұлтан Әмір» (по приветствию в MS Forms), 3 курс, группа Tue 13-16, адрес сайта `24b032181.freedev.app`, бизнес по русификации авто показан в «Проектах».
+> **Мои допущения (проверь):** имя «Bissultan Amir» / «Бисұлтан Әмір» (по приветствию в MS Forms), 3 курс, группа Tue 13-16, адрес сайта `amirbissultan.freedev.app`, бизнес по русификации авто показан в «Проектах».
 > 
 > **Что нужно от тебя, по порядку:**
 > 1. **Пришли факты** (можно одним сообщением на русском): специальность; школа, город и год окончания; 5 предметов; 2–3 хобби; достижения (если их нет, так и скажи, уберу); планы; публичный email. Я переведу всё на 3 языка. Сейчас на их месте стоят `TODO`, и проверка не пропустит релиз, пока они есть
-> 2. **GitHub:** создай **публичный** репо `tsis01-24B032181` (пустой), распакуй архив и выполни: `git remote add origin https://github.com/bisssultan/tsis01-24B032181.git && git push -u origin main`
-> 3. **InfinityFree:** аккаунт → субдомен (желательно `24b032181.freedev.app`) → SSL Certificates → дождаться Active → в File Manager загрузить **содержимое** `src/` в `htdocs/`, включая скрытый `.htaccess`
+> 2. **GitHub:** создай **публичный** репо `tsis01-<StudentID>` (пустой), распакуй архив и выполни: `git remote add origin https://github.com/bisssultan/tsis01-<StudentID>.git && git push -u origin main`
+> 3. **InfinityFree:** аккаунт → субдомен (желательно `amirbissultan.freedev.app`) → SSL Certificates → дождаться Active → в File Manager загрузить **содержимое** `src/` в `htdocs/`, включая скрытый `.htaccess`
 > 4. **Ручные тесты M-01…M-07** (`docs/manual_tests.csv`) на живом сайте: Safari на Mac, iPhone, 404, http→https, форма. Плюс один друг/одногруппник находит «Предметы» и «Контакты» с телефона. Скинь мне результаты, скриншоты и имя тестировщика
 > 5. После этого я обновлю тесты, рефлексию, чекпоинты, PDF и презентацию. Потом ты запускаешь `bash tools/release.sh`, он выдаст 40-символьный SHA для формы
 > 

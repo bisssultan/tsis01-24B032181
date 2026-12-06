@@ -7,7 +7,7 @@
       "category": "language",
       "steps": "Open home, click KK",
       "expected": "html lang=kk; headings and title in kk",
-      "actual": "html lang=kk; heading \"Білім\"; title \"Бисұлтан Әмір — ҚБТУ студенті\"",
+      "actual": "html lang=kk; heading \"Білім\"; title \"Амир Бисұлтан — ҚБТУ студенті\"",
       "result": "PASS",
       "date": "2026-12-06"
     },
@@ -17,7 +17,7 @@
       "category": "language",
       "steps": "Open home, click RU",
       "expected": "html lang=ru; headings and title in ru",
-      "actual": "html lang=ru; heading \"Образование\"; title \"Бисұлтан Амир — студент КБТУ\"",
+      "actual": "html lang=ru; heading \"Образование\"; title \"Амир Бисұлтан — студент КБТУ\"",
       "result": "PASS",
       "date": "2026-12-06"
     },
@@ -27,7 +27,7 @@
       "category": "language",
       "steps": "Open home, click EN",
       "expected": "html lang=en; headings and title in en",
-      "actual": "html lang=en; heading \"Education\"; title \"Bissultan Amir — KBTU student\"",
+      "actual": "html lang=en; heading \"Education\"; title \"Amir Bissultan — KBTU student\"",
       "result": "PASS",
       "date": "2026-12-06"
     },
@@ -67,7 +67,7 @@
       "category": "navigation",
       "steps": "Desktop: click Subjects in navigation",
       "expected": "Subjects section in view, >=5 subjects with descriptions",
-      "actual": "in view; 6 subjects with descriptions",
+      "actual": "in view; 5 subjects with descriptions",
       "result": "PASS",
       "date": "2026-12-06"
     },
@@ -117,7 +117,7 @@
       "category": "forms",
       "steps": "Fill valid name, email, message and submit",
       "expected": "mailto link with prefilled subject and body",
-      "actual": "status \"Your email app should open now. If nothi…\"; mailto:TODO-public-email@example.com?subject=Message%20from%…",
+      "actual": "status \"Your email app should open now. If nothi…\"; mailto:amir.bisultan2006@gmail.com?subject=Message%20from%20…",
       "result": "PASS",
       "date": "2026-12-06"
     },
@@ -217,7 +217,7 @@
       "category": "performance",
       "steps": "Load home page, sum transferred bytes",
       "expected": "Total < 300 KB, no third-party requests",
-      "actual": "6 requests, 46.9 KB, 0 third-party",
+      "actual": "6 requests, 48.0 KB, 0 third-party",
       "result": "PASS",
       "date": "2026-12-06"
     },
@@ -227,7 +227,7 @@
       "category": "error-handling",
       "steps": "375 px with JavaScript disabled",
       "expected": "Navigation visible, contact form hidden (nothing can leak into the URL), English text readable",
-      "actual": "nav visible, form hidden, h1 \"Hi, I'm Bissultan Amir\"",
+      "actual": "nav visible, form hidden, h1 \"Hi, I'm Amir Bissultan\"",
       "result": "PASS",
       "date": "2026-12-06"
     },
@@ -238,6 +238,16 @@
       "steps": "Tab to the language buttons and check focus outline colour",
       "expected": "Focus outline uses the dark accent (contrast >= 3:1)",
       "actual": "outline rgb(14, 79, 76) (9.4:1 on white)",
+      "result": "PASS",
+      "date": "2026-12-06"
+    },
+    {
+      "test_id": "T-25",
+      "ac_id": "",
+      "category": "responsive",
+      "steps": "Widths 1121, 1280, 1920 px in kk, ru, en: measure header height",
+      "expected": "Header stays one row (no wrapped navigation)",
+      "actual": "1121px OK; 1280px OK; 1920px OK",
       "result": "PASS",
       "date": "2026-12-06"
     }

@@ -4,12 +4,12 @@
 
 | Stage | Tool | Model (as shown) | Record |
 | --- | --- | --- | --- |
-| Planning, implementation, testing, debugging, refactoring | Claude (claude.ai, agent mode with file, shell and headless-browser tools) | Claude Opus 5.5 | `ai/exchange-01.md` … |
-| Agentic code review | Separate Claude review agent started from the same session, with no access to the authoring history | Claude Opus 5.5 | `ai/exchange-06.md` |
+| Planning, implementation, testing, debugging, refactoring | Claude (claude.ai, agent mode with file, shell and headless-browser tools) | Claude Opus 5.5 | `ai/exchange-01.md`, `02`, `04` … |
+| Agentic code review | Separate Claude review agent started from the same session, with no access to the authoring history | Claude Opus 5.5 | `ai/exchange-03.md` |
 
 ## Context given to the agent
 
-Instead of a vague "review my site", the review agent received (full prompt in `ai/exchange-06.md`):
+Instead of a vague "review my site", the review agent received (full prompt in `ai/exchange-03.md`):
 
 1. **Role and limits:** read-only reviewer for a CSCI2208 TSIS #01 personal website; do not modify files.
 2. **Repository map:** every file in `src/`, `docs/requirements.csv`, `tools/site_tests.mjs`, with one-line purposes.
@@ -34,11 +34,11 @@ Every important finding was verified by me before deciding (computation, test or
 | R-05 | Do not percent-encode the recipient address in `mailto:` | accepted | Verified in `app.js`: `@` became `%40`; the address is a constant I control so encoding gives no safety benefit, only compatibility risk. Subject and body are still encoded | commit `9ca8da4`, `app.js`; T-12 PASS |
 | R-06 | Brand link `aria-label` not translated and does not contain visible "B.A." (WCAG 2.5.3) | accepted | Correct: the accessible name ignored the visible text and stayed English in kk/ru. Replaced with visible text + translated visually-hidden text (`brand.home`) | commit `9ca8da4`, `index.html`, `i18n.js` |
 | R-07 | Russian calques: «Активности», «Приватность», awkward kicker, «автомобильной мультимедиа» | accepted | Checked each phrase myself; replaced with «Деятельность», «Конфиденциальность», «Студент направления «Программная инженерия»», «мультимедийных систем». Optional Kazakh changes not applied: «Email-іңіз» and «Белсенділік» are common and clear | commit `9ca8da4`, `i18n.js` |
-| R-08 | Name spelled "Bissultan" in English but «Бисултан» in Russian and «Бисұлтан» in Kazakh; make them consistent, e.g. «Биссултан» | corrected | Inconsistency verified. But the reviewer's spelling is a guess: my official spelling in the university Microsoft 365 account is «Бисұлтан» (MS Forms greeting). Russian and Kazakh now both use «Бисұлтан»; English keeps the Latin spelling "Bissultan" used on GitHub | `docs/evidence/ms_forms_name_spelling.png`; `i18n.js` |
+| R-08 | Name spelled "Bissultan" in English but «Бисултан» in Russian and «Бисұлтан» in Kazakh; make them consistent, e.g. «Биссултан» | corrected | Inconsistency verified. But the reviewer's spelling is a guess: the spelling in my university Microsoft 365 account is «Бисұлтан» (MS Forms greeting). Russian and Kazakh now both use «Бисұлтан». Later I confirmed my English name order as "Amir Bissultan", so all languages now use first name + surname (Amir Bissultan / Амир Бисұлтан) | `docs/evidence/ms_forms_name_spelling.png`; `i18n.js` |
 | R-09 | (a) wrong contrast comment, (b) "↗" read aloud, (c) English text flashes before translation — run language code before DOMContentLoaded | (a, b) accepted, (c) rejected | (a, b) verified and fixed. (c) Translating earlier would need either an inline script (blocked by our strict CSP `script-src 'self'`) or a render-blocking script in `<head>`; the flash is short and is the accepted trade-off of DD-02 | commit `9ca8da4`, `style.css`, `index.html`; `03_design.md` DD-02 |
-| R-10 | Privacy text says ID numbers are not published, but the repository URL contains the student ID | corrected | The repository name is required by the course, so removing it is not possible; instead the privacy text in all three languages now states this single exception honestly | commit `9ca8da4`, `i18n.js` `privacy.text3` |
+| R-10 | Privacy text says ID numbers are not published, but the repository URL linked from the site contains the student ID; add an exception to the text **or link to the GitHub profile instead** | accepted | First I corrected it by adding an exception to the privacy text (commit `9ca8da4`). After the content update I decided that the student ID must not appear on the public website at all, so I applied the reviewer's second option: all links now point to my GitHub profile, the exception text was removed, and `check_privacy.py` now fails if a student ID appears in `src/` | `index.html`, `i18n.js`, `tools/check_privacy.py`; T-17 PASS |
 
-**Totals:** 7 accepted (R-01, R-03, R-04, R-05, R-06, R-07, R-09a/b), 3 corrected (R-02, R-08, R-10),
+**Totals:** 8 accepted (R-01, R-03, R-04, R-05, R-06, R-07, R-09a/b, R-10), 2 corrected (R-02, R-08),
 1 rejected (R-09c), plus the optional Kazakh wording changes in R-07, which were not applied.
 
 ## What the review did not find (and tests did)

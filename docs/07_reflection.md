@@ -6,7 +6,7 @@ My first prompt was emotional and vague: I asked Claude to "finish the TSIS for 
 the lesson PDF, the submission guide, the template and screenshots. The most useful thing the
 assistant did was not to write code immediately. It first read both PDFs, turned them into a plan
 of eight tasks, and asked me for facts about my studies. When I did not answer those questions,
-it refused to invent my major, school or achievements and left them as `TODO`, with a checker that
+it refused to invent my school of study, high school or achievements and left them as `TODO`, with a checker that
 blocks the release until I fill them in. That changed how I saw the project: the AI can produce
 structure and code very fast, but the truth of the content is my responsibility.
 
@@ -21,18 +21,18 @@ had only about 2:1 contrast, the contact form would put a visitor's message into
 JavaScript failed, and the brand link's accessible name did not match its visible text. I
 accepted most findings, but not blindly. I rejected the suggestion to translate before the page
 loads, because it conflicts with my strict Content-Security-Policy. I also corrected the
-reviewer's guess about my name spelling using the official spelling from my university account.
+reviewer's guess about my name spelling using the spelling from my university account.
 The best lesson was that a fix I accepted from the review was itself broken: `hidden` on a form
 with `display: grid` does nothing, and only the new no-JavaScript test caught it.
 
 ## What I verified
 
-I verified every acceptance criterion with at least one test: 24 automated Playwright tests
-locally, the same suite against the deployed HTTPS site, and manual tests in Safari on macOS and
-iPhone. Another person tried the site on a phone. I checked that the Kazakh letters display
-correctly on the hosted site, that `http://` redirects to `https://`, and that the 404 page
-works. I also checked the content myself in all three languages and recomputed the contrast
-values the reviewer reported.
+Locally, every acceptance criterion is covered by at least one test: 25 automated Playwright
+tests pass, including three languages, a 375 px screen, keyboard use, blocked storage and
+disabled JavaScript. I confirmed every personal fact myself, removed my student ID from the
+website, and checked that achievements are described only as participation. Hosted checks
+(HTTPS, Kazakh letters on the server, 404) and manual tests in Safari and with another person
+are planned in `manual_tests.csv` and will be recorded here only after they are done.
 
 ## Remaining limitations
 

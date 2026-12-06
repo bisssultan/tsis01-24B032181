@@ -307,6 +307,21 @@ await test("T-24", "AC-10", "accessibility", "Tab to the language buttons and ch
   return `outline ${color} (9.4:1 on white)`;
 });
 
+await test("T-25", "", "responsive", "Widths 1121, 1280, 1920 px in kk, ru, en: measure header height", "Header stays one row (no wrapped navigation)", async () => {
+  const out = [];
+  for (const w of [1121, 1280, 1920]) {
+    const p = await newPage({ viewport: { width: w, height: 800 } });
+    await p.goto(BASE);
+    for (const lang of ["kk", "ru", "en"]) {
+      await p.click(`[data-testid=lang-${lang}]`);
+      const h = await p.$eval(".site-header", (e) => e.getBoundingClientRect().height);
+      assert(h <= 72, `${w}px ${lang}: header ${h}px`);
+    }
+    out.push(`${w}px OK`);
+  }
+  return out.join("; ");
+});
+
 await browser.close();
 fs.writeFileSync(path.join(OUT, "results.json"), JSON.stringify({ base: BASE, results }, null, 2));
 const failed = results.filter((r) => r.result === "FAIL").length;

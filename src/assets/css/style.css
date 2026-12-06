@@ -138,7 +138,7 @@ h3 { font-size: 1.1rem; margin-top: 1.2em; }
 .no-js .menu-btn, .no-js .lang-switch { display: none; }
 
 /* ===== Responsive ===== */
-@media (max-width: 960px) {
+@media (max-width: 1120px) {
   .site-nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--paper); border-bottom: 1px solid var(--line); margin: 0; }
   .site-nav.open { display: block; }
   .no-js .site-nav { display: block; position: static; border: 0; }

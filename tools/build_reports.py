@@ -102,7 +102,7 @@ def render_pdf(html_text, target):
                display_header_footer=True,
                header_template="<span></span>",
                footer_template="<div style='font-size:8px;width:100%;text-align:center;color:#777'>"
-                               "TSIS #01 · Bissultan Amir · <span class='pageNumber'></span>/<span class='totalPages'></span></div>",
+                               "TSIS #01 · Amir Bissultan · <span class='pageNumber'></span>/<span class='totalPages'></span></div>",
                margin={"top": "16mm", "bottom": "16mm", "left": "14mm", "right": "14mm"})
         b.close()
     tmp.unlink()
@@ -111,9 +111,9 @@ def render_pdf(html_text, target):
 def build_report():
     sub = json.loads((ROOT / "submission.json").read_text(encoding="utf-8"))
     parts = [f"""<div class="cover"><h1>TSIS #01 — Vibe-Coded Personal Website</h1>
-<p><b>{html.escape(sub['full_name'])}</b> · Student ID {sub['student_id']} · Group {html.escape(sub['group'])}</p>
+<p><b>{html.escape(sub['full_name'])}</b> · Group {html.escape(sub['group'])}</p>
 <p>CSCI2208 Software Engineering, KBTU, fall 2026</p>
-<p>Website: {sub['site_url']}<br>Repository: {sub['repo_url']}<br>Release: {sub['release_tag']} · Vibe-coding platform: {sub['vibe_platform']}</p>
+<p>Website: {sub['site_url']}<br>Repository: see submission/02_Source.txt<br>Release: {sub['release_tag']} · Vibe-coding platform: {sub['vibe_platform']}</p>
 <p style="font-size:9pt;color:#555">Generated from the Markdown and CSV files in the repository by tools/build_reports.py</p></div>"""]
     sections = [
         ("01_requirements.md", [("Requirements, user stories and acceptance criteria (requirements.csv)", csv_table(DOCS / "requirements.csv"))]),

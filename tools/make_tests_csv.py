@@ -31,6 +31,7 @@ FIXES = {
     "T-21": "Iteration 1 FAIL: 404 errors for missing 404.html. Fixed with T-16",
     "T-23": "First run FAIL: .contact-form display:grid overrode the hidden attribute. Fixed: [hidden] { display: none !important } (review R-03)",
     "T-24": "Added after review R-01: amber focus ring had 1.96:1 contrast; now --accent",
+    "T-25": "Added after visual review: at 1024 px the Kazakh navigation wrapped to two rows (D-10). Fixed: menu collapses below 1120 px",
 }
 
 rows = []

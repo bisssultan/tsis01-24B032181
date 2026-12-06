@@ -7,7 +7,7 @@ Every acceptance criterion AC-01 … AC-14 is covered by at least one test.
 
 | Tool | What it checks | How to run | Latest result |
 | --- | --- | --- | --- |
-| `tools/site_tests.mjs` (Playwright + Chromium) | 24 browser tests: language switching and persistence, `html lang`, content of every section, navigation, 375 px overflow in all languages, mobile menu, form validation in Kazakh, mailto output, skip link, alt text, 404 page, external links, head metadata, Escape key, blocked storage, console errors, page weight, no-JS fallback, focus-ring colour | `node tools/site_tests.mjs http://127.0.0.1:8080/` | Iteration 1: **13/22**; iteration 2: **22/22**; after review: **24/24** |
+| `tools/site_tests.mjs` (Playwright + Chromium) | 25 browser tests: language switching and persistence, `html lang`, content of every section, navigation, 375 px overflow in all languages, mobile menu, form validation in Kazakh, mailto output, skip link, alt text, 404 page, external links, head metadata, Escape key, blocked storage, console errors, page weight, no-JS fallback, focus-ring colour, one-row header at desktop widths | `node tools/site_tests.mjs http://127.0.0.1:8080/` | Iteration 1: **13/22**; iteration 2: **22/22**; after review: **24/24**; after the content update: **25/25** |
 | `tools/check_i18n.py` | Same keys and array lengths in kk/ru/en, no empty values, no `TODO` in dictionary or HTML | `python3 tools/check_i18n.py` | Must print `OK` before release |
 | `tools/check_privacy.py` | Phone numbers, 12-digit ID numbers, secret-like strings, `http://` assets | `python3 tools/check_privacy.py` | `OK` |
 | Same Playwright suite against the deployed URL | Real hosting: HTTPS, assets, encoding, 404 | `node tools/site_tests.mjs https://<site>/ docs/evidence/live` | Rows `TL-NN` in tests.csv |
@@ -21,19 +21,20 @@ Raw results and screenshots: `docs/evidence/iteration1_test_results.json` (first
 | --- | --- |
 | Navigation | T-07, T-10, T-13, T-17 |
 | Three-language switching | T-01, T-02, T-03, T-04, T-05, T-06, T-08, T-15 |
-| Responsive layouts | T-09, T-10, T-19, M-02 |
+| Responsive layouts | T-09, T-10, T-19, T-25, M-02 |
 | Links | T-16, T-17 |
 | Forms | T-11, T-12, M-06 |
 | Accessibility | T-13, T-14, T-18, T-19, T-24 |
-| Browser compatibility | T-01…T-22 (Chromium), M-02 (iOS Safari), M-03 (macOS Safari + second browser) |
+| Browser compatibility | T-01…T-25 (Chromium), M-02 (iOS Safari), M-03 (macOS Safari + second browser) |
 | Error handling | T-16, T-20, T-21, T-23, M-04 |
-| Deployed-site checks | TL-01 … TL-24, M-01, M-04, M-05, M-06 |
+| Deployed-site checks | TL-01 … TL-25, M-01, M-04, M-05, M-06 |
 | Performance | T-22 |
 
 ## Manual user testing
 
-Manual tests are recorded in [`manual_tests.csv`](manual_tests.csv) (M-01 … M-07) and merged
-into `tests.csv` once they have a PASS/FAIL result.
+Manual tests are planned in [`manual_tests.csv`](manual_tests.csv) (M-01 … M-07) and merged
+into `tests.csv` only after they have really been executed and have a PASS/FAIL result.
+**Status: not yet executed** — they require the deployed site and another person.
 
 User test with another person (M-07):
 
@@ -59,6 +60,8 @@ User test with another person (M-07):
 | D-07 | `check_privacy.py` first run | Checker reported 30 false positives (SVG coordinates, XML namespace URLs) | Scanner skips rendered diagram SVGs and allows `http://www.w3.org/` namespaces | Re-run prints `OK` |
 | D-08 | Visual review of screenshots | Education card stretched to the height of the Subjects card, leaving a large empty block | `align-items: start` on the grid | Screenshot `docs/evidence/auto/t07_subjects.png` |
 | D-09 | T-23 (new test after review R-03) | `.contact-form { display: grid }` overrode the `hidden` attribute, so the no-JS form was still visible | Global rule `[hidden] { display: none !important; }` | T-23 PASS |
+| D-10 | Visual review of screenshots after the content update | At 1024 px the Kazakh and Russian navigation labels no longer fit and the header wrapped to two rows | Menu collapses below 1120 px instead of 960 px | New test T-25 PASS (1121, 1280, 1920 px × kk/ru/en) |
+| D-11 | Owner review of AGENTS.md vs the Submission Guide | AGENTS.md forbade ID numbers anywhere, but the guide requires `student_id` in the committed `submission.json`; the planned subdomain `<StudentID>.freedev.app` would also have put the ID into the public website address | Explicit allowlist in AGENTS.md and `check_privacy.py`; subdomain plan changed to `amirbissultan.freedev.app`; ID removed from the report cover, README, package name; redacted in AI evidence | `check_privacy.py` OK; 10 negative cases (ID injected into HTML, URL on site, JS, CSS, SVG, README, other JSON field, 02_Source, repo_url line, docs) all detected |
 
 Further defects from the agentic code review are listed in [`05_ai_review.md`](05_ai_review.md).
 

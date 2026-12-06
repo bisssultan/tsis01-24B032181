@@ -2,8 +2,8 @@ id,type,parent,text,priority,iteration
 FR-01,FR,,Visitor can switch language between Kazakh and Russian and English on every main page with one click,high,1
 FR-02,FR,,Switching language changes the html lang attribute and page title and the choice is remembered on the next visit,high,2
 FR-03,FR,,Home section shows the student's name and a short introduction,high,1
-FR-04,FR,,Education section shows KBTU and the major and the previous high school,high,1
-FR-05,FR,,Subjects section lists completed subjects with an accurate one-line description of each,high,1
+FR-04,FR,,Education section shows KBTU and the school of study (SITE) and year and the previous high school,high,1
+FR-05,FR,,Selected coursework section lists courses from the student's studies with an accurate one-line description of each,high,1
 FR-06,FR,,Activities section lists hobbies and achievements and extracurricular activities,high,1
 FR-07,FR,,Projects section shows evidence of skills with links only when they are safe to publish,medium,1
 FR-08,FR,,Plans section describes future study and career plans,medium,1
@@ -23,9 +23,9 @@ US-01,US,FR-01,As a Kazakh-speaking visitor I want to read the whole site in Kaz
 AC-01,AC,US-01,"Given the home page, When I click KK, Then all visible text is Kazakh and html lang is kk",high,1
 AC-02,AC,US-01,"Given I selected RU, When I reload the page, Then the site is still in Russian",high,2
 US-02,US,FR-04,As a recruiter I want to see where the student studies and studied before,high,1
-AC-03,AC,US-02,"Given any language, When I open the Education section, Then KBTU and the major and the high school are shown",high,1
-US-03,US,FR-05,As a classmate I want to see which subjects the student completed and what they do outside class,medium,1
-AC-04,AC,US-03,"Given the home page, When I click Subjects in the navigation, Then the Subjects section is shown with at least five subjects and a description of each",medium,1
+AC-03,AC,US-02,"Given any language, When I open the Education section, Then KBTU and the school of study and the high school are shown",high,1
+US-03,US,FR-05,As a classmate I want to see which courses the student studies and what they do outside class,medium,1
+AC-04,AC,US-03,"Given the home page, When I click Coursework in the navigation, Then the Selected coursework section is shown with at least five courses and a description of each",medium,1
 AC-05,AC,US-03,"Given the Activities section, When I read it, Then hobbies and achievements and extracurricular activities are listed",medium,1
 US-04,US,FR-12,As a mobile visitor I want the site to fit my phone screen,high,1
 AC-06,AC,US-04,"Given a 375 px wide screen, When the page loads in any language, Then there is no horizontal scrolling",high,1

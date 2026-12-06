@@ -4,14 +4,14 @@
 
 | Platform | Purpose | URL | HTTPS |
 | --- | --- | --- | --- |
-| InfinityFree (free plan, free subdomain) | Hosts `src/` in `htdocs/` | https://24b032181.freedev.app | Free SSL certificate issued in the InfinityFree control panel |
-| GitHub | Public source repository and release tag | https://github.com/bisssultan/tsis01-24B032181 | Yes |
+| InfinityFree (free plan, free subdomain) | Hosts `src/` in `htdocs/` | https://amirbissultan.freedev.app | Free SSL certificate issued in the InfinityFree control panel |
+| GitHub | Public source repository and release tag | URL recorded in `submission.json` (`repo_url`) | Yes |
 
 No domain or hosting was bought.
 
 ## Public URL
 
-https://24b032181.freedev.app
+https://amirbissultan.freedev.app
 
 ## Release tag
 
@@ -19,11 +19,14 @@ https://24b032181.freedev.app
 
 ## Launch date
 
-2026-12-06
+_Not launched yet._
 
-## Deployment steps (as performed)
+## Deployment steps
 
-1. Created an InfinityFree account and a hosting account with the free subdomain `24b032181.freedev.app`.
+**Status: not yet deployed.** These are the planned steps; this section will be updated with
+what actually happened, the real subdomain and the real screenshots after deployment.
+
+1. Created an InfinityFree account and a hosting account with the free subdomain (planned: `amirbissultan.freedev.app`; deliberately without the student ID).
 2. Control panel → **SSL Certificates** → requested the free certificate for the subdomain and
    waited until its status was *Active*.
 3. Online File Manager → opened `htdocs/`, deleted the default `index2.html`, uploaded the
@@ -32,6 +35,8 @@ https://24b032181.freedev.app
 5. Ran the browser test suite against the public URL and the manual tests M-01 … M-06.
 
 ## Screenshots
+
+Planned evidence files (none exist yet):
 
 | What | File |
 | --- | --- |

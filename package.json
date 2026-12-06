@@ -1,14 +1,22 @@
 {
-  "name": "tsis01-24b032181",
+  "name": "tsis01-personal-website",
   "private": true,
-  "description": "Test tooling for the TSIS #01 personal website (the site itself has no dependencies).",
+  "description": "Test and document tooling for the TSIS #01 personal website (the site itself has no dependencies).",
   "scripts": {
     "serve": "python3 -m http.server 8080 -d src",
     "test": "node tools/site_tests.mjs http://127.0.0.1:8080/",
     "test:live": "node tools/site_tests.mjs",
-    "check": "python3 tools/check_i18n.py && python3 tools/check_privacy.py"
+    "check": "python3 tools/check_i18n.py && python3 tools/check_privacy.py",
+    "slides:assets": "node tools/presentation_assets.mjs",
+    "slides": "node tools/build_presentation.js"
   },
   "devDependencies": {
-    "playwright": "^1.49.0"
+    "playwright": "^1.49.0",
+    "pptxgenjs": "^4.0.1"
+  },
+  "overrides": {
+    "pptxgenjs": {
+      "image-size": "2.0.3"
+    }
   }
 }

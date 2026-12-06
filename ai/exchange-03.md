@@ -1,5 +1,5 @@
 ---
-id: 6
+id: 3
 date: 2026-12-06
 tool: Claude (claude.ai agent mode) — separate read-only review agent started from the session
 model: Claude Opus 5.5
@@ -10,6 +10,11 @@ stage: review
 Agentic code review of the whole site against the requirements baseline, the grader rules,
 security, WCAG 2.1 AA accessibility, maintainability and Kazakh/Russian language quality, with a
 repository map, constraints and a fixed output format (context engineering).
+
+> **Redaction note:** the student ID in this record was replaced with `[student ID redacted]`
+> (repository name written as `tsis01-<StudentID>`). Nothing else was changed. The ID is published
+> only where the course requires it (`submission.json`, the repository name and
+> `submission/02_Source.txt`).
 
 ## Exact prompt
 
@@ -80,7 +85,7 @@ I reviewed all of src/, docs/requirements.csv and tools/ (site_tests.mjs, check_
    - `index.html:105, 123`: the decorative " ↗" sits inside the link text, so screen readers read "north east arrow". Wrap it as `<span aria-hidden="true">↗</span>`.
    - The page ships with English HTML and gets translated after `DOMContentLoaded`, so Kazakh and Russian visitors briefly see English (including the `<title>`). It would be better to run the language pick and `document.documentElement.lang` assignment straight away, not on DOMContentLoaded.
 
-10. **R-10: The privacy text is slightly contradicted by the repo URL.** `privacy.text3` says ID numbers are not published, but the repo URL linked at `index.html:103,161` contains the student ID ("tsis01-24B032181"). `docs/02_content_privacy.md:44` documents this as something the course requires, so it is a known exception. Still, the visible text is slightly untrue.
+10. **R-10: The privacy text is slightly contradicted by the repo URL.** `privacy.text3` says ID numbers are not published, but the repo URL linked at `index.html:103,161` contains the student ID ("tsis01-<StudentID>"). `docs/02_content_privacy.md:44` documents this as something the course requires, so it is a known exception. Still, the visible text is slightly untrue.
     - **Fix:** add "(except the course-required repository name)" to the privacy text, or link to the GitHub profile rather than the repo.
 
 **Checked and OK:**
@@ -93,7 +98,8 @@ I reviewed all of src/, docs/requirements.csv and tools/ (site_tests.mjs, check_
 ## Output used
 
 All findings were used as input; decisions per finding are in `docs/05_ai_review.md`
-(7 accepted, 3 corrected, 1 rejected).
+(at the time: 7 accepted, 3 corrected, 1 rejected; after the content update in exchange 04,
+R-10 moved to accepted: 8 accepted, 2 corrected, 1 rejected).
 
 ## Problems found
 

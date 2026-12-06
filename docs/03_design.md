@@ -50,7 +50,7 @@ src/
 
 - Header navigation with anchor links to the eight sections (`#intro` … `#privacy`), so every
   section is one click away (NFR-02).
-- Below 960 px the links collapse behind a menu button (`data-testid="menu"`,
+- Below 1120 px the links collapse behind a menu button (`data-testid="menu"`,
   `aria-expanded`, `aria-controls`); choosing a link or pressing Escape closes the menu.
 - A "Skip to content" link is the first focusable element (NFR-03).
 - The 404 page links back to `/` in the current language.
