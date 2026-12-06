@@ -1,0 +1,8 @@
+test_id,ac_id,category,steps,expected,actual,result,date,evidence,fix
+M-01,AC-01,deployed,"On the deployed HTTPS site click KK, RU, EN on desktop","All text switches; Kazakh letters (ә, ғ, қ, ң, ө, ұ, ү, һ, і) display correctly",,,,docs/evidence/deploy_kk_desktop.png,
+M-02,AC-06,browser-compatibility,"Open deployed site in Safari on iPhone, switch all three languages, scroll whole page","Readable, no horizontal scrolling, menu works",,,,docs/evidence/deploy_iphone.png,
+M-03,AC-01,browser-compatibility,"Open deployed site in Safari on macOS and in one more browser (Chrome or Firefox)","Same layout and behaviour in both",,,,docs/evidence/deploy_safari_mac.png,
+M-04,AC-13,deployed,"Open https://<site>/no-such-page","Translated 404 page with working link home",,,,docs/evidence/deploy_404.png,
+M-05,,security,"Open http://<site>/ (without s)","Browser is redirected to https:// and shows a valid certificate",,,,docs/evidence/deploy_https.png,
+M-06,AC-09,forms,"On the deployed site fill the contact form with valid data and submit","Mail app opens with subject and message prefilled",,,,docs/evidence/deploy_form.png,
+M-07,AC-04,usability,"User test: another person finds the Subjects and Contact sections on a phone without help","Finds both in under 30 seconds",,,,docs/04_testing.md,

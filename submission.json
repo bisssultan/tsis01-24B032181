@@ -1,11 +1,11 @@
 {
-  "student_id": "",
-  "full_name": "",
-  "group": "",
-  "site_url": "https://",
-  "repo_url": "https://github.com/",
+  "student_id": "24B032181",
+  "full_name": "Bissultan Amir",
+  "group": "Tue, 13 - 16",
+  "site_url": "https://24b032181.freedev.app",
+  "repo_url": "https://github.com/bisssultan/tsis01-24B032181",
   "release_tag": "v1.0",
-  "vibe_platform": "",
+  "vibe_platform": "Claude",
   "vibe_project_url": "",
   "languages": [
     "kk",
@@ -13,5 +13,10 @@
     "en"
   ],
   "has_auth": false,
-  "known_limitations": []
+  "known_limitations": [
+    "Language switching needs JavaScript; without it the page is shown in English and the list sections are empty.",
+    "The contact form opens the visitor's own email client (mailto); visitors without a configured email app must copy the address shown on the page.",
+    "InfinityFree free hosting shows a browser check on the first visit and may be slower or briefly unavailable.",
+    "Automated tests run only in Chromium; Safari and iOS were checked manually."
+  ]
 }
