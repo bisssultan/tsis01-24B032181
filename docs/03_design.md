@@ -40,14 +40,17 @@ src/
 
 - **Content vs presentation:** markup carries structure and `data-i18n` keys; all words live in
   `i18n.js`; all styling lives in `style.css`; behaviour lives in `app.js`.
-- The HTML contains the English text as a fallback, so the page is readable even if
-  JavaScript fails to load (graceful degradation).
+- The HTML contains the English headings and main texts as a fallback. If JavaScript fails to
+  load, `<html class="no-js">` stays, the navigation is shown as a normal list, and the contact
+  form stays hidden so nothing can be submitted into a URL (graceful degradation).
+- A `<meta http-equiv="Content-Security-Policy">` in both pages repeats the policy from
+  `.htaccess`, in case the free host does not send headers.
 
 ## Navigation
 
 - Header navigation with anchor links to the eight sections (`#intro` … `#privacy`), so every
   section is one click away (NFR-02).
-- Below 760 px the links collapse behind a menu button (`data-testid="menu"`,
+- Below 960 px the links collapse behind a menu button (`data-testid="menu"`,
   `aria-expanded`, `aria-controls`); choosing a link or pressing Escape closes the menu.
 - A "Skip to content" link is the first focusable element (NFR-03).
 - The 404 page links back to `/` in the current language.
@@ -55,7 +58,7 @@ src/
 ## Language switching
 
 1. On load `app.js` chooses the language in this order: `?lang=` URL parameter → value saved in
-   `localStorage` → browser language (`kk`, `ru`, otherwise) → `en`.
+   `localStorage` → browser language if it is `kk` or `ru` → otherwise `en`.
 2. It replaces the text of every element with `data-i18n="key"`, and attributes listed in
    `data-i18n-attr` (e.g. `placeholder`, `aria-label`, `alt`).
 3. It sets `<html lang>` to `kk`, `ru` or `en`, updates `<title>` and the meta description,
