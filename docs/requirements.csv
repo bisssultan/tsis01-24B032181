@@ -1,1 +1,44 @@
 id,type,parent,text,priority,iteration
+FR-01,FR,,Visitor can switch language between Kazakh and Russian and English on every main page with one click,high,1
+FR-02,FR,,Switching language changes the html lang attribute and page title and the choice is remembered on the next visit,high,2
+FR-03,FR,,Home section shows the student's name and a short introduction,high,1
+FR-04,FR,,Education section shows KBTU and the major and the previous high school,high,1
+FR-05,FR,,Subjects section lists completed subjects with an accurate one-line description of each,high,1
+FR-06,FR,,Activities section lists hobbies and achievements and extracurricular activities,high,1
+FR-07,FR,,Projects section shows evidence of skills with links only when they are safe to publish,medium,1
+FR-08,FR,,Plans section describes future study and career plans,medium,1
+FR-09,FR,,Contact section offers professional links and a contact form that validates input before opening the visitor's email client,high,2
+FR-10,FR,,Privacy section explains what is published and what is not collected,high,1
+FR-11,FR,,Unknown URLs show a translated 404 page with a link back to the home page,medium,2
+FR-12,FR,,Navigation links reach every section and collapse into a menu button on narrow screens,high,1
+NFR-01,NFR,,Responsiveness: layout works from 375 px to 1920 px wide with no horizontal scrolling at 375 px,high,1
+NFR-02,NFR,,Usability: every section is reachable in at most two clicks or taps from any point of the site,medium,1
+NFR-03,NFR,,Accessibility: semantic landmarks and skip link and visible keyboard focus and alt text on every image and text contrast of at least 4.5:1,high,1
+NFR-04,NFR,,Privacy: no phone number or home address or grades or documents or ID numbers or private photos are published,high,1
+NFR-05,NFR,,Security: HTTPS only with no http:// assets and no secrets in the repository and a restrictive Content-Security-Policy,high,2
+NFR-06,NFR,,Performance: no third-party runtime dependencies and total transfer size of the home page under 300 KB,medium,1
+NFR-07,NFR,,Maintainability: all translatable text lives in one dictionary file separate from markup and styles,medium,1
+NFR-08,NFR,,Compatibility: works in current Chrome and Firefox and Safari including iOS Safari,medium,2
+US-01,US,FR-01,As a Kazakh-speaking visitor I want to read the whole site in Kazakh,high,1
+AC-01,AC,US-01,"Given the home page, When I click KK, Then all visible text is Kazakh and html lang is kk",high,1
+AC-02,AC,US-01,"Given I selected RU, When I reload the page, Then the site is still in Russian",high,2
+US-02,US,FR-04,As a recruiter I want to see where the student studies and studied before,high,1
+AC-03,AC,US-02,"Given any language, When I open the Education section, Then KBTU and the major and the high school are shown",high,1
+US-03,US,FR-05,As a classmate I want to see which subjects the student completed and what they do outside class,medium,1
+AC-04,AC,US-03,"Given the home page, When I click Subjects in the navigation, Then the Subjects section is shown with at least five subjects and a description of each",medium,1
+AC-05,AC,US-03,"Given the Activities section, When I read it, Then hobbies and achievements and extracurricular activities are listed",medium,1
+US-04,US,FR-12,As a mobile visitor I want the site to fit my phone screen,high,1
+AC-06,AC,US-04,"Given a 375 px wide screen, When the page loads in any language, Then there is no horizontal scrolling",high,1
+AC-07,AC,US-04,"Given a 375 px wide screen, When I tap the menu button and then a link, Then the links appear and the menu closes after the tap",high,1
+US-05,US,FR-09,As a visitor I want to contact the student without seeing private data,high,2
+AC-08,AC,US-05,"Given the contact form, When I submit it with empty or invalid fields, Then validation messages appear in the current language and nothing is sent",high,2
+AC-09,AC,US-05,"Given valid name and email and message, When I submit the form, Then my email client opens with the message prefilled",medium,2
+US-06,US,NFR-03,As a keyboard or screen-reader user I want to navigate the site without a mouse,high,1
+AC-10,AC,US-06,"Given the page is loaded, When I press Tab once, Then a visible Skip to content link receives focus",high,1
+AC-11,AC,US-06,"Given any page, When I inspect the images, Then every image has non-empty alt text",high,1
+US-07,US,FR-10,As a privacy-conscious visitor I want to know what data the site collects,medium,1
+AC-12,AC,US-07,"Given the Privacy section, When I read it, Then it states that no cookies or analytics are used and what personal data is not published",medium,1
+US-08,US,FR-11,As a visitor who mistyped a URL I want to find my way back,medium,2
+AC-13,AC,US-08,"Given the hosted site, When I open a non-existent URL, Then a 404 page with a link to the home page is shown",medium,2
+US-09,US,FR-07,As a recruiter I want to open the student's projects safely,medium,1
+AC-14,AC,US-09,"Given the Projects section, When I click an external link, Then it opens over HTTPS in a new tab with rel noopener",medium,1
