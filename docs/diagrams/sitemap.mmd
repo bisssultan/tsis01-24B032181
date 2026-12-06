@@ -1,0 +1,14 @@
+%% Sitemap — single page with anchors + 404 page
+flowchart TD
+    Root["/ (index.html)<br/>lang: kk | ru | en"]
+    Root --> Intro["#intro — Home / introduction"]
+    Root --> Edu["#education — KBTU, major, high school"]
+    Root --> Sub["#subjects — Completed subjects"]
+    Root --> Act["#activities — Hobbies, achievements, extracurricular"]
+    Root --> Proj["#projects — Projects / skills"]
+    Root --> Plans["#plans — Future plans"]
+    Root --> Contact["#contact — Links + contact form"]
+    Root --> Priv["#privacy — Privacy statement"]
+    NotFound["/404.html — Not found"] -->|"Back to home"| Root
+    Contact -->|"mailto: (visitor's email client)"| Mail(("Email client"))
+    Proj -->|"HTTPS, new tab"| GH(("github.com/bisssultan"))

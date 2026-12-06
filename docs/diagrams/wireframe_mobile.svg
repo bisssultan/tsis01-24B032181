@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 860" font-family="monospace" font-size="13">
+<title>Low-fidelity wireframe — mobile (375 px)</title>
+<rect width="400" height="860" fill="#fff" stroke="#333"/>
+<rect x="12" y="12" width="376" height="46" fill="none" stroke="#333"/>
+<text x="22" y="40">[AB]</text>
+<rect x="190" y="22" width="120" height="26" fill="none" stroke="#333"/><text x="198" y="40">KK|RU|EN</text>
+<rect x="320" y="22" width="56" height="26" fill="none" stroke="#333"/><text x="328" y="40">☰ menu</text>
+<rect x="210" y="62" width="178" height="120" fill="#f2f2f2" stroke="#333" stroke-dasharray="4"/>
+<text x="220" y="82">(open menu)</text><text x="220" y="102">About</text><text x="220" y="120">Education</text><text x="220" y="138">Subjects</text><text x="220" y="156">… Contact</text>
+<circle cx="70" cy="230" r="40" fill="none" stroke="#333"/><text x="50" y="235">avatar</text>
+<text x="22" y="300" font-size="18">Hello, I am … (H1)</text>
+<rect x="22" y="315" width="340" height="9" fill="#ccc"/><rect x="22" y="332" width="300" height="9" fill="#ccc"/>
+<rect x="12" y="360" width="376" height="80" fill="none" stroke="#333"/><text x="22" y="382">Education</text>
+<rect x="12" y="450" width="376" height="110" fill="none" stroke="#333"/><text x="22" y="472">Subjects — 1 column cards</text>
+<rect x="22" y="482" width="356" height="32" fill="none" stroke="#999"/><rect x="22" y="520" width="356" height="32" fill="none" stroke="#999"/>
+<rect x="12" y="570" width="376" height="60" fill="none" stroke="#333"/><text x="22" y="592">Activities</text>
+<rect x="12" y="640" width="376" height="50" fill="none" stroke="#333"/><text x="22" y="662">Projects</text>
+<rect x="12" y="700" width="376" height="40" fill="none" stroke="#333"/><text x="22" y="722">Plans</text>
+<rect x="12" y="750" width="376" height="60" fill="none" stroke="#333"/><text x="22" y="772">Contact form (stacked fields)</text>
+<rect x="12" y="818" width="376" height="30" fill="none" stroke="#333"/><text x="22" y="838">Privacy</text>
+</svg>

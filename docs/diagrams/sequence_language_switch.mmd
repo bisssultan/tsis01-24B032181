@@ -1,0 +1,21 @@
+%% Sequence diagram — switching the language
+sequenceDiagram
+    actor V as Visitor
+    participant B as Browser (index.html)
+    participant A as app.js
+    participant D as i18n.js (dictionary)
+    participant S as localStorage
+    V->>B: open https://<site>/
+    B->>A: DOMContentLoaded
+    A->>A: pickLanguage(): ?lang= > localStorage > navigator.language > "en"
+    A->>S: getItem("lang")
+    S-->>A: "ru" or null
+    A->>D: I18N["ru"]
+    D-->>A: strings
+    A->>B: fill every [data-i18n] node, set <html lang>, <title>, meta description
+    V->>B: click button data-testid="lang-kk"
+    B->>A: click handler(lang = "kk")
+    A->>D: I18N["kk"]
+    A->>B: re-render texts, html lang="kk", aria-pressed on KK
+    A->>S: setItem("lang", "kk") (ignored if storage blocked)
+    A->>B: history.replaceState(?lang=kk)

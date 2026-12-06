@@ -1,0 +1,26 @@
+%% Component diagram
+flowchart TB
+    subgraph Hosting["InfinityFree (Apache, HTTPS)"]
+        HT[".htaccess<br/>HTTPS redirect, 404, security headers"]
+        subgraph Pages["HTML pages"]
+            IDX["index.html<br/>8 data-section blocks"]
+            NF["404.html"]
+        end
+        subgraph Assets["assets/"]
+            CSS["css/style.css<br/>layout, theme, responsive rules"]
+            I18N["js/i18n.js<br/>I18N = { kk, ru, en } dictionary"]
+            APP["js/app.js<br/>language switcher, menu, form validation"]
+            IMG["img/*.svg<br/>avatar, favicon"]
+        end
+    end
+    Browser(["Visitor's browser"]) -->|HTTPS GET| HT
+    HT --> IDX
+    HT --> NF
+    IDX --> CSS
+    IDX --> APP
+    IDX --> IMG
+    NF --> CSS
+    NF --> APP
+    APP -->|reads strings| I18N
+    APP -->|stores lang| LS[("localStorage")]
+    APP -->|"mailto:"| MC(["Email client"])

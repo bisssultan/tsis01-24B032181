@@ -1,0 +1,23 @@
+%% Use-case diagram (drawn as flowchart; Mermaid has no native use-case type)
+flowchart LR
+    Visitor(["👤 Visitor"])
+    Teacher(["👤 Teacher"])
+    Student(["👤 Student (owner)"])
+    subgraph Site["Personal website"]
+        UC1(("Read content<br/>in kk / ru / en"))
+        UC2(("Switch language"))
+        UC3(("Navigate sections"))
+        UC4(("Send message via<br/>contact form"))
+        UC5(("Read privacy statement"))
+        UC6(("Assess site against<br/>requirements"))
+        UC7(("Update content<br/>and deploy"))
+    end
+    Visitor --- UC1
+    Visitor --- UC2
+    Visitor --- UC3
+    Visitor --- UC4
+    Visitor --- UC5
+    Teacher --- UC6
+    UC6 -. includes .-> UC1
+    UC6 -. includes .-> UC2
+    Student --- UC7
