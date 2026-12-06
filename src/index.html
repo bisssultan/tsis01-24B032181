@@ -119,8 +119,31 @@
         <h2 id="contact-title" data-i18n="contact.title">Contact</h2>
         <p data-i18n="contact.text"></p>
         <ul class="links">
+          <li><span data-i18n="contact.email_label">Email:</span> <a id="contact-email" href="mailto:TODO-public-email@example.com">TODO-public-email@example.com</a></li>
           <li><a href="https://github.com/bisssultan" target="_blank" rel="noopener noreferrer"><span data-i18n="contact.github">GitHub: bisssultan</span> <span class="visually-hidden" data-i18n="projects.new_tab">(opens in a new tab)</span> ↗</a></li>
         </ul>
+
+        <form id="contact-form" class="contact-form" novalidate aria-labelledby="cf-title">
+          <h3 id="cf-title" data-i18n="contact.form.title">Write a message</h3>
+          <div class="field">
+            <label for="cf-name" data-i18n="contact.form.name">Your name</label>
+            <input id="cf-name" name="name" type="text" autocomplete="name" maxlength="60" required aria-describedby="cf-name-error">
+            <p class="error" id="cf-name-error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="cf-email" data-i18n="contact.form.email">Your email</label>
+            <input id="cf-email" name="email" type="email" autocomplete="email" maxlength="120" required aria-describedby="cf-email-error">
+            <p class="error" id="cf-email-error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="cf-message" data-i18n="contact.form.message">Message</label>
+            <textarea id="cf-message" name="message" rows="4" maxlength="2000" required aria-describedby="cf-message-error"></textarea>
+            <p class="error" id="cf-message-error" aria-live="polite"></p>
+          </div>
+          <button class="btn" type="submit" data-i18n="contact.form.send">Open in email app</button>
+          <p class="form-status" id="cf-status" role="status"></p>
+          <a id="cf-fallback" href="#contact" hidden data-i18n="contact.fallback">Open the prepared email</a>
+        </form>
       </section>
 
       <section class="card" id="privacy" data-section="privacy" aria-labelledby="privacy-title">
@@ -134,7 +157,8 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <p><span data-i18n="footer.text">Built for CSCI2208 Software Engineering, KBTU.</span> © <span id="year">2026</span></p>
+      <p><span data-i18n="footer.text">Built for CSCI2208 Software Engineering, KBTU.</span> © <span id="year">2026</span> ·
+        <a href="https://github.com/bisssultan/tsis01-24B032181" target="_blank" rel="noopener noreferrer"><span data-i18n="footer.source">Source code</span> <span class="visually-hidden" data-i18n="projects.new_tab">(opens in a new tab)</span></a></p>
     </div>
   </footer>
 </body>

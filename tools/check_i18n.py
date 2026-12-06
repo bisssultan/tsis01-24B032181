@@ -48,6 +48,11 @@ def main():
         lens = {len(v) for v in values.values() if isinstance(v, list)}
         if len(lens) > 1:
             problems.append(f"length   {key}: {lens}")
+    html_dir = SRC.parent.parent.parent
+    for page in sorted(html_dir.glob("*.html")):
+        for n, line in enumerate(page.read_text(encoding="utf-8").splitlines(), 1):
+            if "TODO" in line:
+                problems.append(f"TODO     {page.name}:{n} -> {line.strip()[:60]}")
     print(f"{len(keys)} keys x {len(langs)} languages checked")
     for p in problems:
         print("  " + p)

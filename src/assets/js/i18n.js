@@ -85,6 +85,7 @@ window.I18N = {
     "contact.err.email": "Please enter a valid email address, for example name@example.com.",
     "contact.err.message": "Please write a message of 10–2000 characters.",
     "contact.ok": "Your email app should open now. If nothing happens, write to the address above.",
+    "contact.fallback": "Open the prepared email",
 
     "privacy.title": "Privacy",
     "privacy.text1": "This site has no cookies, analytics, trackers or third-party scripts and stores nothing on a server.",
@@ -178,6 +179,7 @@ window.I18N = {
     "contact.err.email": "Введите корректный email, например name@example.com.",
     "contact.err.message": "Напишите сообщение длиной от 10 до 2000 символов.",
     "contact.ok": "Сейчас должно открыться почтовое приложение. Если ничего не произошло, напишите на адрес выше.",
+    "contact.fallback": "Открыть подготовленное письмо",
 
     "privacy.title": "Приватность",
     "privacy.text1": "На сайте нет cookies, аналитики, трекеров и сторонних скриптов, и он ничего не хранит на сервере.",
@@ -271,6 +273,7 @@ window.I18N = {
     "contact.err.email": "Дұрыс email енгізіңіз, мысалы name@example.com.",
     "contact.err.message": "Ұзындығы 10–2000 таңба болатын хабарлама жазыңыз.",
     "contact.ok": "Қазір пошта қолданбасы ашылуы керек. Ештеңе болмаса, жоғарыдағы мекенжайға жазыңыз.",
+    "contact.fallback": "Дайын хатты ашу",
 
     "privacy.title": "Құпиялылық",
     "privacy.text1": "Бұл сайтта cookie файлдары, аналитика, трекерлер және бөгде скриптер жоқ, ол серверде ештеңе сақтамайды.",

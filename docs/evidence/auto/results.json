@@ -1,0 +1,225 @@
+{
+  "base": "http://127.0.0.1:8080/",
+  "results": [
+    {
+      "test_id": "T-01",
+      "ac_id": "AC-01",
+      "category": "language",
+      "steps": "Open home, click KK",
+      "expected": "html lang=kk; headings and title in kk",
+      "actual": "html lang=kk; heading \"Білім\"; title \"Бисұлтан Әмір — ҚБТУ студенті\"",
+      "result": "PASS",
+      "date": "2026-12-06"
+    },
+    {
+      "test_id": "T-02",
+      "ac_id": "AC-01",
+      "category": "language",
+      "steps": "Open home, click RU",
+      "expected": "html lang=ru; headings and title in ru",
+      "actual": "html lang=ru; heading \"Образование\"; title \"Бисултан Амир — студент КБТУ\"",
+      "result": "PASS",
+      "date": "2026-12-06"
+    },
+    {
+      "test_id": "T-03",
+      "ac_id": "AC-01",
+      "category": "language",
+      "steps": "Open home, click EN",
+      "expected": "html lang=en; headings and title in en",
+      "actual": "html lang=en; heading \"Education\"; title \"Bissultan Amir — KBTU student\"",
+      "result": "PASS",
+      "date": "2026-12-06"
+    },
+    {
+      "test_id": "T-04",
+      "ac_id": "AC-02",
+      "category": "language",
+      "steps": "Select RU, reload page",
+      "expected": "Site still in Russian after reload",
+      "actual": "after reload html lang=ru",
+      "result": "PASS",
+      "date": "2026-12-06"
+    },
+    {
+      "test_id": "T-05",
+      "ac_id": "AC-02",
+      "category": "language",
+      "steps": "Open ?lang=kk link",
+      "expected": "Kazakh version and KK button pressed",
+      "actual": "html lang=kk, KK aria-pressed=true",
+      "result": "PASS",
+      "date": "2026-12-06"
+    },
+    {
+      "test_id": "T-06",
+      "ac_id": "AC-03",
+      "category": "content",
+      "steps": "In each language open Education",
+      "expected": "KBTU, major and high school shown",
+      "actual": "KBTU + major + school present in kk, ru, en",
+      "result": "PASS",
+      "date": "2026-12-06"
+    },
+    {
+      "test_id": "T-07",
+      "ac_id": "AC-04",
+      "category": "navigation",
+      "steps": "Desktop: click Subjects in navigation",
+      "expected": "Subjects section in view, >=5 subjects with descriptions",
+      "actual": "in view; 6 subjects with descriptions",
+      "result": "PASS",
+      "date": "2026-12-06"
+    },
+    {
+      "test_id": "T-08",
+      "ac_id": "AC-05",
+      "category": "content",
+      "steps": "Read Activities in each language",
+      "expected": "Hobbies, achievements, extracurricular lists not empty",
+      "actual": "3 non-empty lists in kk, ru, en",
+      "result": "PASS",
+      "date": "2026-12-06"
+    },
+    {
+      "test_id": "T-09",
+      "ac_id": "AC-06",
+      "category": "responsive",
+      "steps": "375 px viewport, load page in kk, ru, en",
+      "expected": "No horizontal scrolling",
+      "actual": "kk 375<=375; ru 375<=375; en 375<=375",
+      "result": "PASS",
+      "date": "2026-12-06"
+    },
+    {
+      "test_id": "T-10",
+      "ac_id": "AC-07",
+      "category": "responsive",
+      "steps": "375 px: tap menu, then tap Contact",
+      "expected": "Links shown; menu closes after tap",
+      "actual": "menu opened, link tapped, menu closed",
+      "result": "PASS",
+      "date": "2026-12-06"
+    },
+    {
+      "test_id": "T-11",
+      "ac_id": "AC-08",
+      "category": "forms",
+      "steps": "Kazakh: submit empty contact form, then invalid email",
+      "expected": "Kazakh validation messages, nothing sent",
+      "actual": "3 Kazakh messages, then 1 email error with aria-invalid=true",
+      "result": "PASS",
+      "date": "2026-12-06"
+    },
+    {
+      "test_id": "T-12",
+      "ac_id": "AC-09",
+      "category": "forms",
+      "steps": "Fill valid name, email, message and submit",
+      "expected": "mailto link with prefilled subject and body",
+      "actual": "status \"Your email app should open now. If nothi…\"; mailto:TODO-public-email%40example.com?subject=Message%20fro…",
+      "result": "PASS",
+      "date": "2026-12-06"
+    },
+    {
+      "test_id": "T-13",
+      "ac_id": "AC-10",
+      "category": "accessibility",
+      "steps": "Load page, press Tab once",
+      "expected": "Visible Skip to content link focused",
+      "actual": "skip link \"Skip to content\" visible; Enter moves focus to #main",
+      "result": "PASS",
+      "date": "2026-12-06"
+    },
+    {
+      "test_id": "T-14",
+      "ac_id": "AC-11",
+      "category": "accessibility",
+      "steps": "Check alt of every image in kk, ru, en and on 404",
+      "expected": "Every content image has non-empty alt",
+      "actual": "7 images checked; all have alt (decorative ones alt=\"\" + aria-hidden)",
+      "result": "PASS",
+      "date": "2026-12-06"
+    },
+    {
+      "test_id": "T-15",
+      "ac_id": "AC-12",
+      "category": "privacy",
+      "steps": "Read Privacy section in each language",
+      "expected": "Three paragraphs: no cookies/analytics, localStorage, data not published",
+      "actual": "complete in kk, ru, en",
+      "result": "PASS",
+      "date": "2026-12-06"
+    },
+    {
+      "test_id": "T-16",
+      "ac_id": "AC-13",
+      "category": "error-handling",
+      "steps": "Open 404.html, switch to RU, follow link home",
+      "expected": "Translated 404 with working link home",
+      "actual": "\"404 — страница не найдена\"; link opens home in ru",
+      "result": "PASS",
+      "date": "2026-12-06"
+    },
+    {
+      "test_id": "T-17",
+      "ac_id": "AC-14",
+      "category": "links",
+      "steps": "Inspect every external link",
+      "expected": "https, target=_blank, rel contains noopener",
+      "actual": "3 external links OK; 12 internal anchors resolve",
+      "result": "PASS",
+      "date": "2026-12-06"
+    },
+    {
+      "test_id": "T-18",
+      "ac_id": "",
+      "category": "accessibility",
+      "steps": "Check head of index and 404",
+      "expected": "charset utf-8, viewport meta, meaningful title, one h1",
+      "actual": "both pages OK",
+      "result": "PASS",
+      "date": "2026-12-06"
+    },
+    {
+      "test_id": "T-19",
+      "ac_id": "",
+      "category": "keyboard",
+      "steps": "375 px: open menu with keyboard, press Escape",
+      "expected": "Menu closes and focus returns to menu button",
+      "actual": "closed, focus on menu button",
+      "result": "PASS",
+      "date": "2026-12-06"
+    },
+    {
+      "test_id": "T-20",
+      "ac_id": "",
+      "category": "error-handling",
+      "steps": "Block localStorage (throws) and load page",
+      "expected": "Page works; language buttons still switch",
+      "actual": "no JS errors, switched to kk",
+      "result": "PASS",
+      "date": "2026-12-06"
+    },
+    {
+      "test_id": "T-21",
+      "ac_id": "",
+      "category": "error-handling",
+      "steps": "Load all pages and interact; collect console errors",
+      "expected": "No JavaScript errors in console",
+      "actual": "0 console errors during the whole run",
+      "result": "PASS",
+      "date": "2026-12-06"
+    },
+    {
+      "test_id": "T-22",
+      "ac_id": "",
+      "category": "performance",
+      "steps": "Load home page, sum transferred bytes",
+      "expected": "Total < 300 KB, no third-party requests",
+      "actual": "6 requests, 45.5 KB, 0 third-party",
+      "result": "PASS",
+      "date": "2026-12-06"
+    }
+  ]
+}

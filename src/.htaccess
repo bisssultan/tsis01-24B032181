@@ -1,0 +1,28 @@
+# InfinityFree (Apache) configuration for the personal website.
+
+# Always use HTTPS (InfinityFree recommends checking X-Forwarded-Proto behind its proxy).
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Translated custom error page.
+ErrorDocument 404 /404.html
+
+# Correct encoding for Kazakh and Cyrillic text.
+AddDefaultCharset UTF-8
+AddCharset UTF-8 .html .css .js .svg
+AddType image/svg+xml .svg
+
+# No directory listings.
+Options -Indexes
+
+# Security headers (ignored silently if mod_headers is not available).
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "DENY"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header always set Content-Security-Policy "default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; form-action 'self' mailto:; base-uri 'self'; frame-ancestors 'none'"
+</IfModule>
