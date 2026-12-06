@@ -17,7 +17,7 @@
       "category": "language",
       "steps": "Open home, click RU",
       "expected": "html lang=ru; headings and title in ru",
-      "actual": "html lang=ru; heading \"Образование\"; title \"Бисултан Амир — студент КБТУ\"",
+      "actual": "html lang=ru; heading \"Образование\"; title \"Бисұлтан Амир — студент КБТУ\"",
       "result": "PASS",
       "date": "2026-12-06"
     },

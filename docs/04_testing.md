@@ -7,7 +7,7 @@ Every acceptance criterion AC-01 … AC-14 is covered by at least one test.
 
 | Tool | What it checks | How to run | Latest result |
 | --- | --- | --- | --- |
-| `tools/site_tests.mjs` (Playwright + Chromium) | 22 browser tests: language switching and persistence, `html lang`, content of every section, navigation, 375 px overflow in all languages, mobile menu, form validation in Kazakh, mailto output, skip link, alt text, 404 page, external links, head metadata, Escape key, blocked storage, console errors, page weight | `node tools/site_tests.mjs http://127.0.0.1:8080/` | Iteration 1: **13/22**; iteration 2: **22/22** |
+| `tools/site_tests.mjs` (Playwright + Chromium) | 24 browser tests: language switching and persistence, `html lang`, content of every section, navigation, 375 px overflow in all languages, mobile menu, form validation in Kazakh, mailto output, skip link, alt text, 404 page, external links, head metadata, Escape key, blocked storage, console errors, page weight, no-JS fallback, focus-ring colour | `node tools/site_tests.mjs http://127.0.0.1:8080/` | Iteration 1: **13/22**; iteration 2: **22/22**; after review: **24/24** |
 | `tools/check_i18n.py` | Same keys and array lengths in kk/ru/en, no empty values, no `TODO` in dictionary or HTML | `python3 tools/check_i18n.py` | Must print `OK` before release |
 | `tools/check_privacy.py` | Phone numbers, 12-digit ID numbers, secret-like strings, `http://` assets | `python3 tools/check_privacy.py` | `OK` |
 | Same Playwright suite against the deployed URL | Real hosting: HTTPS, assets, encoding, 404 | `node tools/site_tests.mjs https://<site>/ docs/evidence/live` | Rows `TL-NN` in tests.csv |
@@ -24,10 +24,10 @@ Raw results and screenshots: `docs/evidence/iteration1_test_results.json` (first
 | Responsive layouts | T-09, T-10, T-19, M-02 |
 | Links | T-16, T-17 |
 | Forms | T-11, T-12, M-06 |
-| Accessibility | T-13, T-14, T-18, T-19 |
+| Accessibility | T-13, T-14, T-18, T-19, T-24 |
 | Browser compatibility | T-01…T-22 (Chromium), M-02 (iOS Safari), M-03 (macOS Safari + second browser) |
-| Error handling | T-16, T-20, T-21, M-04 |
-| Deployed-site checks | TL-01 … TL-22, M-01, M-04, M-05, M-06 |
+| Error handling | T-16, T-20, T-21, T-23, M-04 |
+| Deployed-site checks | TL-01 … TL-24, M-01, M-04, M-05, M-06 |
 | Performance | T-22 |
 
 ## Manual user testing
@@ -58,6 +58,7 @@ User test with another person (M-07):
 | D-06 | T-16, T-18, T-21 (iteration 1) | No 404 page (missing file and console errors) | `404.html` + `ErrorDocument 404` | T-16, T-18, T-21 PASS |
 | D-07 | `check_privacy.py` first run | Checker reported 30 false positives (SVG coordinates, XML namespace URLs) | Scanner skips rendered diagram SVGs and allows `http://www.w3.org/` namespaces | Re-run prints `OK` |
 | D-08 | Visual review of screenshots | Education card stretched to the height of the Subjects card, leaving a large empty block | `align-items: start` on the grid | Screenshot `docs/evidence/auto/t07_subjects.png` |
+| D-09 | T-23 (new test after review R-03) | `.contact-form { display: grid }` overrode the `hidden` attribute, so the no-JS form was still visible | Global rule `[hidden] { display: none !important; }` | T-23 PASS |
 
 Further defects from the agentic code review are listed in [`05_ai_review.md`](05_ai_review.md).
 
