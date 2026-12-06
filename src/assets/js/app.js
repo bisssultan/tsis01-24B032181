@@ -143,6 +143,7 @@
   function initForm() {
     var form = document.getElementById("contact-form");
     if (!form) return;
+    form.hidden = false;
     var emailLink = document.getElementById("contact-email");
     var status = document.getElementById("cf-status");
     var fallback = document.getElementById("cf-fallback");
@@ -162,7 +163,7 @@
       var name = document.getElementById("cf-name").value.trim();
       var from = document.getElementById("cf-email").value.trim();
       var message = document.getElementById("cf-message").value.trim();
-      var href = "mailto:" + encodeURIComponent(to) +
+      var href = "mailto:" + to +
         "?subject=" + encodeURIComponent(t("contact.form.subject") + " — " + name) +
         "&body=" + encodeURIComponent(message + "\n\n— " + name + " <" + from + ">");
       fallback.setAttribute("href", href);
@@ -175,6 +176,8 @@
       if (formTouched && RULES[e.target.id]) validateField(e.target.id);
     });
   }
+
+  document.documentElement.classList.remove("no-js");
 
   document.addEventListener("DOMContentLoaded", function () {
     document.querySelectorAll("[data-lang]").forEach(function (btn) {

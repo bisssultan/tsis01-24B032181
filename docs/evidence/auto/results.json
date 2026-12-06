@@ -117,7 +117,7 @@
       "category": "forms",
       "steps": "Fill valid name, email, message and submit",
       "expected": "mailto link with prefilled subject and body",
-      "actual": "status \"Your email app should open now. If nothi…\"; mailto:TODO-public-email%40example.com?subject=Message%20fro…",
+      "actual": "status \"Your email app should open now. If nothi…\"; mailto:TODO-public-email@example.com?subject=Message%20from%…",
       "result": "PASS",
       "date": "2026-12-06"
     },
@@ -217,7 +217,27 @@
       "category": "performance",
       "steps": "Load home page, sum transferred bytes",
       "expected": "Total < 300 KB, no third-party requests",
-      "actual": "6 requests, 45.5 KB, 0 third-party",
+      "actual": "6 requests, 46.9 KB, 0 third-party",
+      "result": "PASS",
+      "date": "2026-12-06"
+    },
+    {
+      "test_id": "T-23",
+      "ac_id": "",
+      "category": "error-handling",
+      "steps": "375 px with JavaScript disabled",
+      "expected": "Navigation visible, contact form hidden (nothing can leak into the URL), English text readable",
+      "actual": "nav visible, form hidden, h1 \"Hi, I'm Bissultan Amir\"",
+      "result": "PASS",
+      "date": "2026-12-06"
+    },
+    {
+      "test_id": "T-24",
+      "ac_id": "AC-10",
+      "category": "accessibility",
+      "steps": "Tab to the language buttons and check focus outline colour",
+      "expected": "Focus outline uses the dark accent (contrast >= 3:1)",
+      "actual": "outline rgb(14, 79, 76) (9.4:1 on white)",
       "result": "PASS",
       "date": "2026-12-06"
     }

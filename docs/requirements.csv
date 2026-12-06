@@ -35,7 +35,7 @@ AC-08,AC,US-05,"Given the contact form, When I submit it with empty or invalid f
 AC-09,AC,US-05,"Given valid name and email and message, When I submit the form, Then my email client opens with the message prefilled",medium,2
 US-06,US,NFR-03,As a keyboard or screen-reader user I want to navigate the site without a mouse,high,1
 AC-10,AC,US-06,"Given the page is loaded, When I press Tab once, Then a visible Skip to content link receives focus",high,1
-AC-11,AC,US-06,"Given any page, When I inspect the images, Then every image has non-empty alt text",high,1
+AC-11,AC,US-06,"Given any page, When I inspect the images, Then every content image has non-empty alt text and every decorative image has alt="""" and aria-hidden",high,1
 US-07,US,FR-10,As a privacy-conscious visitor I want to know what data the site collects,medium,1
 AC-12,AC,US-07,"Given the Privacy section, When I read it, Then it states that no cookies or analytics are used and what personal data is not published",medium,1
 US-08,US,FR-11,As a visitor who mistyped a URL I want to find my way back,medium,2

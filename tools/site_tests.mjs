@@ -287,6 +287,26 @@ await test("T-22", "", "performance", "Load home page, sum transferred bytes", "
   return `${reqs.length} requests, ${(total / 1024).toFixed(1)} KB, 0 third-party`;
 });
 
+await test("T-23", "", "error-handling", "375 px with JavaScript disabled", "Navigation visible, contact form hidden (nothing can leak into the URL), English text readable", async () => {
+  const p = await newPage({ ...mobile, javaScriptEnabled: false });
+  await p.goto(BASE);
+  const navVisible = await p.locator("nav a[href='#contact']").isVisible();
+  const formHidden = !(await p.locator("#contact-form").isVisible());
+  const h1 = await p.textContent("h1");
+  assert(navVisible && formHidden && h1.length > 5, `nav=${navVisible} formHidden=${formHidden}`);
+  return `nav visible, form hidden, h1 "${h1.trim()}"`;
+});
+
+await test("T-24", "AC-10", "accessibility", "Tab to the language buttons and check focus outline colour", "Focus outline uses the dark accent (contrast >= 3:1)", async () => {
+  const p = await newPage(desktop);
+  await p.goto(BASE);
+  await p.focus("[data-testid=lang-ru]");
+  await p.keyboard.press("Shift+Tab"); await p.keyboard.press("Tab");
+  const color = await p.evaluate(() => getComputedStyle(document.activeElement).outlineColor);
+  assert(color === "rgb(14, 79, 76)", `outline ${color}`);
+  return `outline ${color} (9.4:1 on white)`;
+});
+
 await browser.close();
 fs.writeFileSync(path.join(OUT, "results.json"), JSON.stringify({ base: BASE, results }, null, 2));
 const failed = results.filter((r) => r.result === "FAIL").length;

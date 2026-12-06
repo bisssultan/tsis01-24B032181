@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; form-action 'self' mailto:; base-uri 'self'">
   <title data-i18n="meta.title">Bissultan Amir — KBTU student</title>
   <meta name="description" data-i18n="meta.description" data-i18n-attr="content" content="Personal website of Bissultan Amir, a student at Kazakh-British Technical University: education, subjects, projects and plans.">
   <meta name="theme-color" content="#0e4f4c">
@@ -16,9 +17,9 @@
 
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="#intro" aria-label="Bissultan Amir">
+      <a class="brand" href="#intro">
         <img src="assets/img/favicon.svg" width="32" height="32" alt="" aria-hidden="true">
-        <span>B.A.</span>
+        <span>B.A.</span><span class="visually-hidden" data-i18n="brand.home"> — Bissultan Amir, home</span>
       </a>
 
       <nav class="site-nav" id="site-nav" data-i18n="nav.label" data-i18n-attr="aria-label" aria-label="Main navigation">
@@ -102,7 +103,7 @@
           <p data-i18n="projects.site.text"></p>
           <a href="https://github.com/bisssultan/tsis01-24B032181" target="_blank" rel="noopener noreferrer">
             <span data-i18n="projects.site.link">Source code on GitHub</span>
-            <span class="visually-hidden" data-i18n="projects.new_tab">(opens in a new tab)</span> ↗</a>
+            <span class="visually-hidden" data-i18n="projects.new_tab">(opens in a new tab)</span> <span aria-hidden="true">↗</span></a>
         </article>
         <article class="project">
           <h3 data-i18n="projects.cars.name">Car multimedia localisation</h3>
@@ -120,10 +121,10 @@
         <p data-i18n="contact.text"></p>
         <ul class="links">
           <li><span data-i18n="contact.email_label">Email:</span> <a id="contact-email" href="mailto:TODO-public-email@example.com">TODO-public-email@example.com</a></li>
-          <li><a href="https://github.com/bisssultan" target="_blank" rel="noopener noreferrer"><span data-i18n="contact.github">GitHub: bisssultan</span> <span class="visually-hidden" data-i18n="projects.new_tab">(opens in a new tab)</span> ↗</a></li>
+          <li><a href="https://github.com/bisssultan" target="_blank" rel="noopener noreferrer"><span data-i18n="contact.github">GitHub: bisssultan</span> <span class="visually-hidden" data-i18n="projects.new_tab">(opens in a new tab)</span> <span aria-hidden="true">↗</span></a></li>
         </ul>
 
-        <form id="contact-form" class="contact-form" novalidate aria-labelledby="cf-title">
+        <form id="contact-form" class="contact-form" novalidate hidden method="post" action="mailto:TODO-public-email@example.com" enctype="text/plain" aria-labelledby="cf-title">
           <h3 id="cf-title" data-i18n="contact.form.title">Write a message</h3>
           <div class="field">
             <label for="cf-name" data-i18n="contact.form.name">Your name</label>

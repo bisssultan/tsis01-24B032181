@@ -8,6 +8,7 @@
  */
 window.I18N = {
   en: {
+    "brand.home": " — Bissultan Amir, home",
     "meta.title": "Bissultan Amir — KBTU student",
     "meta.description": "Personal website of Bissultan Amir, a student at Kazakh-British Technical University: education, subjects, projects and plans.",
     "skip": "Skip to content",
@@ -90,7 +91,7 @@ window.I18N = {
     "privacy.title": "Privacy",
     "privacy.text1": "This site has no cookies, analytics, trackers or third-party scripts and stores nothing on a server.",
     "privacy.text2": "The only thing saved in your browser is the language you chose (localStorage). The contact form does not send data anywhere itself: it only opens your email app.",
-    "privacy.text3": "I deliberately do not publish my phone number, home address, grades, documents or ID numbers.",
+    "privacy.text3": "I deliberately do not publish my phone number, home address, grades, documents or ID numbers (only the student ID in the repository name, which the course requires).",
 
     "footer.text": "Built for CSCI2208 Software Engineering, KBTU.",
     "footer.source": "Source code",
@@ -102,6 +103,7 @@ window.I18N = {
   },
 
   ru: {
+    "brand.home": " — Бисултан Амир, на главную",
     "meta.title": "Бисултан Амир — студент КБТУ",
     "meta.description": "Личный сайт Бисултана Амира, студента Казахстанско-Британского технического университета: образование, предметы, проекты и планы.",
     "skip": "Перейти к содержимому",
@@ -109,18 +111,18 @@ window.I18N = {
     "nav.intro": "Обо мне",
     "nav.education": "Образование",
     "nav.subjects": "Предметы",
-    "nav.activities": "Активности",
+    "nav.activities": "Деятельность",
     "nav.projects": "Проекты",
     "nav.plans": "Планы",
     "nav.contact": "Контакты",
-    "nav.privacy": "Приватность",
+    "nav.privacy": "Конфиденциальность",
     "menu": "Меню",
     "lang.label": "Выбор языка",
     "avatar.alt": "Монограмма с инициалами Б А",
 
-    "intro.kicker": "Студент, программная инженерия · Алматы",
+    "intro.kicker": "Студент направления «Программная инженерия» · Алматы",
     "intro.title": "Привет, я Бисултан Амир",
-    "intro.text": "Я учусь в Казахстанско-Британском техническом университете и люблю делать вещи, которыми люди действительно пользуются, — от веб-страниц до настройки автомобильной мультимедиа. Здесь — что я изучаю, чем занимаюсь и как со мной связаться.",
+    "intro.text": "Я учусь в Казахстанско-Британском техническом университете и люблю делать вещи, которыми люди действительно пользуются, — от веб-страниц до настройки автомобильных мультимедийных систем. Здесь — что я изучаю, чем занимаюсь и как со мной связаться.",
     "intro.cta": "Связаться",
 
     "education.title": "Образование",
@@ -142,19 +144,19 @@ window.I18N = {
       ["TODO: предмет 6", "TODO: описание в одну строку"]
     ],
 
-    "activities.title": "Хобби, достижения и активности",
+    "activities.title": "Хобби, достижения и внеучебная деятельность",
     "activities.hobbies.label": "Хобби",
     "activities.hobbies.items": ["Автомобили и автоэлектроника", "TODO: хобби 2", "TODO: хобби 3"],
     "activities.achievements.label": "Достижения",
     "activities.achievements.items": ["TODO: достижение (олимпиада, сертификат, соревнование) или удалить"],
     "activities.extra.label": "Вне учёбы",
-    "activities.extra.items": ["Вместе с командой веду небольшой сервис по русификации автомобильной мультимедиа (см. Проекты)", "TODO: клуб, волонтёрство или спорт"],
+    "activities.extra.items": ["Вместе с командой веду небольшой сервис по русификации автомобильных мультимедийных систем (см. Проекты)", "TODO: клуб, волонтёрство или спорт"],
 
     "projects.title": "Проекты",
     "projects.site.name": "Этот сайт",
     "projects.site.text": "Адаптивный личный сайт на трёх языках (kk/ru/en), сделанный по задокументированному процессу с ИИ-ассистентом: требования, UML, автотесты и размещение на InfinityFree.",
     "projects.site.link": "Исходный код на GitHub",
-    "projects.cars.name": "Русификация автомобильной мультимедиа",
+    "projects.cars.name": "Русификация автомобильных мультимедийных систем",
     "projects.cars.text": "С небольшой командой переводим интерфейс мультимедийных систем европейских, корейских и китайских автомобилей на русский язык. Я веду заявки клиентов и техническую часть настройки.",
     "projects.new_tab": "(откроется в новой вкладке)",
 
@@ -181,10 +183,10 @@ window.I18N = {
     "contact.ok": "Сейчас должно открыться почтовое приложение. Если ничего не произошло, напишите на адрес выше.",
     "contact.fallback": "Открыть подготовленное письмо",
 
-    "privacy.title": "Приватность",
+    "privacy.title": "Конфиденциальность",
     "privacy.text1": "На сайте нет cookies, аналитики, трекеров и сторонних скриптов, и он ничего не хранит на сервере.",
     "privacy.text2": "В вашем браузере сохраняется только выбранный язык (localStorage). Форма связи сама никуда не отправляет данные — она лишь открывает ваше почтовое приложение.",
-    "privacy.text3": "Я намеренно не публикую номер телефона, домашний адрес, оценки, документы и идентификационные номера.",
+    "privacy.text3": "Я намеренно не публикую номер телефона, домашний адрес, оценки, документы и идентификационные номера (кроме студенческого ID в названии репозитория — этого требует курс).",
 
     "footer.text": "Сделано для курса CSCI2208 «Программная инженерия», КБТУ.",
     "footer.source": "Исходный код",
@@ -196,6 +198,7 @@ window.I18N = {
   },
 
   kk: {
+    "brand.home": " — Бисұлтан Әмір, басты бет",
     "meta.title": "Бисұлтан Әмір — ҚБТУ студенті",
     "meta.description": "Қазақстан-Британ техникалық университетінің студенті Бисұлтан Әмірдің жеке сайты: білімі, пәндері, жобалары мен жоспарлары.",
     "skip": "Негізгі мазмұнға өту",
@@ -278,7 +281,7 @@ window.I18N = {
     "privacy.title": "Құпиялылық",
     "privacy.text1": "Бұл сайтта cookie файлдары, аналитика, трекерлер және бөгде скриптер жоқ, ол серверде ештеңе сақтамайды.",
     "privacy.text2": "Браузеріңізде тек таңдаған тіліңіз сақталады (localStorage). Байланыс формасы деректерді өзі ешқайда жібермейді — ол тек пошта қолданбаңызды ашады.",
-    "privacy.text3": "Мен телефон нөмірімді, үй мекенжайымды, бағаларымды, құжаттарымды және сәйкестендіру нөмірлерімді әдейі жарияламаймын.",
+    "privacy.text3": "Мен телефон нөмірімді, үй мекенжайымды, бағаларымды, құжаттарымды және сәйкестендіру нөмірлерімді әдейі жарияламаймын (курс талап ететіндіктен, тек репозиторий атауындағы студенттік ID көрсетілген).",
 
     "footer.text": "ҚБТУ-дағы CSCI2208 «Бағдарламалық инженерия» курсы үшін жасалды.",
     "footer.source": "Бастапқы код",

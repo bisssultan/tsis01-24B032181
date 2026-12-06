@@ -29,6 +29,8 @@ FIXES = {
     "T-18": "Iteration 1 FAIL: 404.html missing. Fixed with T-16",
     "T-19": "Iteration 1 FAIL: Escape did not close menu. Fixed: keydown handler returns focus to button",
     "T-21": "Iteration 1 FAIL: 404 errors for missing 404.html. Fixed with T-16",
+    "T-23": "First run FAIL: .contact-form display:grid overrode the hidden attribute. Fixed: [hidden] { display: none !important } (review R-03)",
+    "T-24": "Added after review R-01: amber focus ring had 1.96:1 contrast; now --accent",
 }
 
 rows = []
